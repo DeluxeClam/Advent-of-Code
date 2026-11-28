@@ -1,0 +1,15 @@
+# Puzzle Input
+puzzle_input/*
+
+# Python
+## Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[codz]
+*$py.class
+
+## Notebooks
+*.ipynb
+*.ipynb_checkpoints
+
+# C
+*.exe

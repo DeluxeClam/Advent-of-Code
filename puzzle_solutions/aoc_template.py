@@ -3,9 +3,9 @@ from time import perf_counter
 def read_input(test_flag: bool=False):
     puzzle_number: int = 0
     if test_flag:
-        file_path = f"puzzle_input/input{puzzle_number}_test.txt"
+        file_path = f"puzzle_input/aoc26/input{puzzle_number:02d}_test.txt"
     else:
-        file_path = f"puzzle_input/input{puzzle_number}.txt"
+        file_path = f"puzzle_input/aoc26/input{puzzle_number:02d}.txt"
 
     with open(file_path, 'r') as f:
         pass

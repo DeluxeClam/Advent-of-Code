@@ -93,8 +93,8 @@ def solve_p2(test_flag: bool=False) -> None:
 
 
 def solve_problem(test_flag: bool=False) -> None:
-    solve_p1(test_flag)
-    solve_p2(test_flag)
+    solve_p1(test_flag) # Time: ~0.007s
+    solve_p2(test_flag) # Time: 0.22s (prev: 0.45s)
 
 
 if __name__ == "__main__":

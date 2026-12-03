@@ -65,7 +65,8 @@ def solve_p2(test_flag: bool=False) -> None:
             # tr_y_offset will be neutral, since need to check same row
             # tr_x_offset will need a +1 still, as in part 1
             for tr_y_offset, top_right_row in enumerate(trees[tl_y:]):
-                for tr_x_offset, top_right in enumerate(top_right_row[tl_x+1:]):
+                for tr_x_offset, top_right in enumerate(top_right_row[tl_x+1:tl_x+1+(max_y-(tl_y+tr_y_offset))]):
+                    # Reduced search sapce: Limited search to tr candidates that would give br within bounds
                     if top_right == '.':
                         continue
                     bl_x = tl_x - tr_y_offset

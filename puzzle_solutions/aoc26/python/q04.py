@@ -1,4 +1,10 @@
+from dataclasses import dataclass
 from time import perf_counter
+
+@dataclass
+class SolutionOutput:
+    solution: int
+    runtime: float
 
 def read_input(test_flag: bool=False):
     puzzle_number: int = 4
@@ -9,8 +15,6 @@ def read_input(test_flag: bool=False):
 
     with open(file_path, 'r') as f:
         barcodes = [line.strip() for line in f.readlines()]
-
-    print(file_path)
 
     return barcodes
 
@@ -39,8 +43,6 @@ def parse_barcode(barcode: str) -> int:
             return chunk_size
 
 
-
-
 def solve_p1(test_flag: bool=False) -> None:
     t0 = perf_counter()
     barcodes = read_input(test_flag)
@@ -51,8 +53,12 @@ def solve_p1(test_flag: bool=False) -> None:
 
     t1 = perf_counter()
 
-    print(f"Part 1 Solution output: {instruction_len_total}")
-    print(f"It took {t1-t0} seconds to solve part 1.\n")
+    output = SolutionOutput(instruction_len_total, t1-t0)
+        
+    print(f"Part 1 Solution output: {output.solution}")
+    print(f"It took {output.runtime} seconds to solve part 1.\n")
+
+    return output
 
 
 def solve_p2(test_flag: bool=False) -> None:
@@ -65,13 +71,18 @@ def solve_p2(test_flag: bool=False) -> None:
 
     t1 = perf_counter()
 
-    print(f"Part 2 Solution output: {instruction_len_total}")
-    print(f"It took {t1-t0} seconds to solve part 2.\n")
+    output = SolutionOutput(instruction_len_total, t1-t0)
+
+    print(f"Part 2 Solution output: {output.solution}")
+    print(f"It took {output.runtime} seconds to solve part 2.\n")
+
+    return output
 
 
-def solve_problem(test_flag: bool=False) -> None:
-    solve_p1(test_flag)
-    solve_p2(test_flag)
+def solve_problem(test_flag: bool=False) -> float:
+    p1 = solve_p1(test_flag)
+    p2 = solve_p2(test_flag)
+    return p1.runtime + p2.runtime
 
 
 if __name__ == "__main__":

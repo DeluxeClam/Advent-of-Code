@@ -84,6 +84,9 @@ def solve_p2(test_flag: bool=False) -> None:
             counter += 1
             t = termial_w_buffer(counter, password_instructions['Seed'])
 
+        # print(indices)
+        # print(counter, target_start_index, target_end_index)
+
         if not indices:
             # password wholly contained in step n="counter"
             start_pos = t - counter
@@ -134,4 +137,4 @@ def solve_problem(test_flag: bool=False) -> float:
 
 
 if __name__ == "__main__":
-    solve_problem(test_flag=False)
+    solve_problem(test_flag=True)
